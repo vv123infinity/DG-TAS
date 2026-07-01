@@ -1,0 +1,50 @@
+MODEL:
+  LABEL:  MiniImgNet_1_shot_test    # Test model naming, rename to prevent overwriting
+  NAME: DynamicGateSwin
+  DROP_RATE: 0.1
+  USE_PRETRAIN: True
+  # The parent folder of the directory where the pretrained model is located.
+  PRETRAIN_PATH: pretained_model/miniImageNet/1shot
+  ARCH:
+    TYPE: Super
+    PATCHSIM: True
+    SELECT_TYPE: Gate
+    ATTN_PRIMITIVES: ["attention_w7_h12","attention_w7_h24"]   # miniImageNet
+    RESI_PRIMITIVES: ["RMR","MR"]    # miniImageNet
+    #ATTN_PRIMITIVES: ["attention_w7_h3","attention_w7_h6"]  # CUB and FC100
+    #RESI_PRIMITIVES: ["RM","M"]     # CUB and FC100
+DATA:
+  BATCH_SIZE: 128
+  DATASET: ImageNet
+  MANAGER: Set
+  DATA_PATH: /path/to/dataset
+  TRAIN_FOLDER: train
+  VAL_FOLDER: test   
+  NUM_CLASSES: 16  # Modify based on the dataset
+  IMG_SIZE: 224
+
+  N_WAY: 4
+  N_QUERY: 15
+  N_SUPPORT: 1   # 1: 1shot   5: 5shot
+  N_EPISODE_TRAIN: 1000
+  N_EPISODE_VAL: 300
+
+
+TRAIN:
+  DIST: False
+  STAGE: "FINETUNE"
+  BASE_LR: 0.00003
+  T_LR: 5e-2
+  WEIGHT_DECAY: 5e-2
+  EPOCHS: 100
+  LR_SCHEDULER:
+    NAME: cosine
+  OPTIMIZER:
+    NAME: adamw
+  SAVE_FREQ: 20
+  PRINT_FREQ: 50
+
+AUG:
+  ENABLE: [True, False, False]
+  QMIXUP: 0.7
+  SMIXUP: 0.7
