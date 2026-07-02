@@ -78,6 +78,8 @@ pretained_model/
     └── 5shot/
 ```
 
+The pre-trained models can be downloaded via Google Drive: [Download link](https://drive.google.com/file/d/1NFtZl2SP-1-Lat0Or-hddBtirOTPpeNM/view?usp=share_link).
+
 ### PRETRAIN_PATH usage
 
 In `testConfig.yaml`:
@@ -123,7 +125,7 @@ ARCH:
   PATCHSIM: True
   SELECT_TYPE: Gate
   ATTN_PRIMITIVES: ["attention_w7_h12","attention_w7_h24"]   # miniImageNet
-	RESI_PRIMITIVES: ["RMR","MR"]    # miniImageNet
+  RESI_PRIMITIVES: ["RMR","MR"]    # miniImageNet
   #ATTN_PRIMITIVES: ["attention_w7_h3","attention_w7_h6"]  # CUB and FC100
   #RESI_PRIMITIVES: ["RM","M"]     # CUB and FC100
 
